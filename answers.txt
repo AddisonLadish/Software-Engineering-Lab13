@@ -1,0 +1,40 @@
+lab 13 answers to questions 
+
+1. Is there a fault in the program?
+Yes. The loop begins at index 1 instead of index 0.
+This causes the first lecture’s attendance to be skipped, which is an off-by-one bug.
+The faulty line is: for (int i = 1; i < attendance_records.size(); ++i)
+
+2. Test case that does NOT execute the fault
+Test case: [1,1,1,1,1,1,1,1,1,1]
+Expected output: false
+Buggy function output: false
+Fixed function output: false
+Since the value at index 0 does not affect the result, 
+the fault is not executed in a meaningful way.
+
+3. Test case that executes the fault but does NOT result in an error state
+Test case: [1,0,0,0,1,1,1,1,1,1]
+Expected output: true
+Buggy function output: true
+Fixed function output: true
+The fault executes (index 0 ignored), but the result is 
+still correct. This means the fault does not cause an error state.
+
+4. Test case that results in an error state but NOT a failure
+Test case: [0,1,1,1,1,1,1,1,1,1]
+Expected output: false
+Buggy function output: false
+Fixed function output: false
+The buggy version calculates the wrong number of 
+absences internally (error state), but the final 
+output is still correct, so there is no failure.
+
+5. Test case that results in a failure
+Test case: [0,0,0,1,1,1,1,1,1,1]
+Expected output: true
+Buggy function output: false
+Fixed function output: true
+The buggy function fails to count the absence at 
+index 0, leading to an incorrect result. This is 
+a true failure because the external behavior is wrong.
